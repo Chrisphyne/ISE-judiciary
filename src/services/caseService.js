@@ -1,7 +1,13 @@
 // Get the current host and determine the API URL
 const getApiBaseUrl = () => {
   if (import.meta.env.VITE_API_URL) {
-    return import.meta.env.VITE_API_URL;
+    const base = import.meta.env.VITE_API_URL.trim();
+    const isLocalEnvBase = /localhost|127\.0\.0\.1/.test(base);
+    const currentHost = window.location.hostname;
+    if (isLocalEnvBase && currentHost !== 'localhost' && currentHost !== '127.0.0.1') {
+      return `http://${currentHost}:7100/api`;
+    }
+    return base.endsWith('/api') ? base : `${base.replace(/\/+$/, '')}/api`;
   }
   
   // If we're accessing via network IP, use the same IP for API calls

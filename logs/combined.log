@@ -4689,3 +4689,21 @@
 {"level":"info","message":"Application initialized successfully","service":"judicial-system-api","timestamp":"2025-08-13 07:03:51"}
 {"level":"info","message":"Judicial Management System API running on localhost:7100","service":"judicial-system-api","timestamp":"2025-08-13 07:03:51"}
 {"level":"info","message":"GET /health - ::1","service":"judicial-system-api","timestamp":"2025-08-13 07:04:22"}
+{"level":"info","message":"Initializing database at path: ./database/judicial_system.db","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Database directory is writable: ./database","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Database journal mode set to: [{\"journal_mode\":\"wal\"}]","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Foreign keys enabled","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Default users seeded successfully","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Running database migrations...","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Running migration: Add id_number column to users table","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"id_number column already exists in users table","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Migration completed: Add id_number column to users table","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"All migrations completed successfully","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Database write test successful, inserted record with ID: 44","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Database initialized successfully","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Imported 7 cases from citizen_john_doe_mwangi_cases.csv","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Imported 71 cases from elder_samuel_chebet_cases.csv","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Imported 53 cases from judge_peter_ochieng_cases.csv","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Case data initialization completed successfully","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Application initialized successfully","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}
+{"level":"info","message":"Judicial Management System API running on 0.0.0.0:7100","service":"judicial-system-api","timestamp":"2025-08-13 07:17:36"}

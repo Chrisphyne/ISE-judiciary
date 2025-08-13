@@ -155,7 +155,7 @@ app.use('*', (req, res) => {
 
 // Try to start the server with error handling for port conflicts
 const startServer = (port) => {
-  const host = process.env.NODE_ENV === 'production' ? '0.0.0.0' : 'localhost';
+  const host = process.env.HOST || '0.0.0.0';
   const server = app.listen(port, host, () => {
     logger.info(`Judicial Management System API running on ${host}:${port}`);
   });
