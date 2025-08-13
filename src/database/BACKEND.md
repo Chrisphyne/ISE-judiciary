@@ -268,7 +268,7 @@ The backend uses environment variables for configuration management:
 
 ```env
 # Server Configuration
-PORT=3000
+PORT=7100
 NODE_ENV=production
 FRONTEND_URL=https://judiciary.go.ke
 

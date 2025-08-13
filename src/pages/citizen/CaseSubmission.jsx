@@ -19,18 +19,20 @@ import Sidebar from '../../components/CitizenSidebar';
 
 // Get the current host and determine the API URL
 const getApiBaseUrl = () => {
-  if (import.meta.env.VITE_API_URL) {
-    return import.meta.env.VITE_API_URL;
+  const baseFromEnv = import.meta.env.VITE_API_URL && import.meta.env.VITE_API_URL.trim();
+  if (baseFromEnv) {
+    if (/^https?:\/\//.test(baseFromEnv)) {
+      return baseFromEnv.endsWith('/api') ? baseFromEnv : `${baseFromEnv.replace(/\/+$/, '')}/api`;
+    }
+    return baseFromEnv.endsWith('/api') ? baseFromEnv : `${baseFromEnv.replace(/\/+$/, '')}/api`;
   }
-  
-  // If we're accessing via network IP, use the same IP for API calls
+
   const currentHost = window.location.hostname;
-  if (currentHost !== 'localhost' && currentHost !== '127.0.0.1') {
-    return `http://${currentHost}:3000/api`;
+  if (currentHost === 'localhost' || currentHost === '127.0.0.1') {
+    return 'http://localhost:7100/api';
   }
-  
-  // Default to localhost for local development
-  return 'http://localhost:3000/api';
+  // For public access, use same-origin so the frontend dev server can proxy to localhost backend
+  return '/api';
 };
 
 
@@ -210,7 +212,7 @@ const CaseSubmission = () => {
                     uploading: false, 
                     uploaded: true,
                     filePath: data.data.file_path || 'uploads/documents',
-                    fileUrl: data.data.file_url || `http://${apiHost}:3000/uploads/documents/${doc.name}`
+                    fileUrl: data.data.file_url || `/uploads/documents/${doc.name}`
                   } 
                 : d
             ))
