@@ -11,11 +11,11 @@ const getApiBaseUrl = () => {
   // If we're accessing via network IP, use the same IP for API calls
   const currentHost = window.location.hostname;
   if (currentHost !== 'localhost' && currentHost !== '127.0.0.1') {
-    return `http://${currentHost}:3000/api`;
+    return `http://${currentHost}:7100/api`;
   }
   
   // Default to localhost for local development
-  return 'http://localhost:3000/api';
+  return 'http://localhost:7100/api';
 };
 
 export const useAuth = () => {

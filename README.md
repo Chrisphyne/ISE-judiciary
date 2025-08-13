@@ -107,9 +107,9 @@ A comprehensive full-stack web application designed to streamline judicial proce
    
    ```env
    # Server Configuration
-   PORT=3000
+   PORT=7100
    NODE_ENV=development
-   FRONTEND_URL=http://localhost:5173
+   FRONTEND_URL=http://localhost:7200
 
    # JWT Configuration
    JWT_SECRET=your-super-secret-jwt-key-minimum-32-characters
@@ -153,13 +153,13 @@ A comprehensive full-stack web application designed to streamline judicial proce
    ```bash
    npm run start:backend
    ```
-   The backend API will be available at `http://localhost:3000`
+   The backend API will be available at `http://localhost:7100`
 
 5. **Start the Frontend Development Server**
    ```bash
    npm run dev
    ```
-   The frontend will be available at `http://localhost:5173`
+   The frontend will be available at `http://localhost:7200`
 
 ### **Default Test Accounts**
 

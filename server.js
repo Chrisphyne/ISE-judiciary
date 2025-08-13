@@ -22,7 +22,7 @@ import iprsRoutes from './src/routes/iprs.js';
 dotenv.config();
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = process.env.PORT || 7100;
 
 // Initialize database and case data with actual functions
 const initializeApp = async () => {
@@ -60,9 +60,9 @@ const corsOptions = {
     if (!origin) return callback(null, true);
     
     const allowedOrigins = [
-      'http://localhost:5173',
-      'http://127.0.0.1:5173',
-      'http://192.168.1.56:5173',
+      'http://localhost:7200',
+      'http://127.0.0.1:7200',
+      'http://192.168.1.56:7200',
       process.env.FRONTEND_URL,
       process.env.PRODUCTION_FRONTEND_URL
     ].filter(Boolean);

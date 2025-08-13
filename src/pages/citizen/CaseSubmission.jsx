@@ -26,11 +26,11 @@ const getApiBaseUrl = () => {
   // If we're accessing via network IP, use the same IP for API calls
   const currentHost = window.location.hostname;
   if (currentHost !== 'localhost' && currentHost !== '127.0.0.1') {
-    return `http://${currentHost}:3000/api`;
+    return `http://${currentHost}:7100/api`;
   }
   
   // Default to localhost for local development
-  return 'http://localhost:3000/api';
+  return 'http://localhost:7100/api';
 };
 
 
@@ -210,7 +210,7 @@ const CaseSubmission = () => {
                     uploading: false, 
                     uploaded: true,
                     filePath: data.data.file_path || 'uploads/documents',
-                    fileUrl: data.data.file_url || `http://${apiHost}:3000/uploads/documents/${doc.name}`
+                    fileUrl: data.data.file_url || `http://${apiHost}:7100/uploads/documents/${doc.name}`
                   } 
                 : d
             ))
