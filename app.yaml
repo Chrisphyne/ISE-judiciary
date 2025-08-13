@@ -1,0 +1,44 @@
+runtime: nodejs20
+
+env_variables:
+  NODE_ENV: production
+  PORT: 8080
+  # Add your production environment variables here
+  # FRONTEND_URL: https://your-frontend-domain.com
+  # PRODUCTION_FRONTEND_URL: https://your-frontend-domain.com
+
+automatic_scaling:
+  min_instances: 1
+  max_instances: 10
+
+handlers:
+  # Serve static files
+  - url: /uploads
+    static_dir: uploads
+    secure: always
+
+  # Health check
+  - url: /health
+    script: auto
+    secure: always
+
+  # API routes
+  - url: /api/.*
+    script: auto
+    secure: always
+
+  # Catch all for frontend routing
+  - url: /.*
+    script: auto
+    secure: always
+
+# Skip files for deployment
+skip_files:
+  - ^(.*/)?#.*#$
+  - ^(.*/)?.*~$
+  - ^(.*/)?.*\.py[co]$
+  - ^(.*/)?.*/RCS/.*$
+  - ^(.*/)?\..*$
+  - ^(.*/)?node_modules$
+  - ^(.*/)?logs$
+  - ^(.*/)?temp$
