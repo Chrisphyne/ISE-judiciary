@@ -11,6 +11,11 @@ export default defineConfig(({ mode }) => ({
         target: process.env.VITE_API_URL || 'http://localhost:7100',
         changeOrigin: true,
         secure: false
+      },
+      '/uploads': {
+        target: process.env.VITE_API_URL || 'http://localhost:7100',
+        changeOrigin: true,
+        secure: false
       }
     }
   },
